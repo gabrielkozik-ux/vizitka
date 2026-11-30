@@ -92,6 +92,22 @@
     "isSoldOut": false
   },
   {
+    "date": "2026-10-20",
+    "time": "09:00 - 12:00",
+    "title": {
+      "cs": "Networking Pod Pálavou #18",
+      "en": "Networking Pod Pálavou #18"
+    },
+    "theme": {
+      "cs": "Kultura lidí a technologie",
+      "en": "People, Culture and Technology"
+    },
+    "place": "Krčma a hotel U Císařské cesty, Branišovice",
+    "link": "https://www.pod-palavou.cz/klubova-setkani",
+    "calendarLink": "",
+    "isSoldOut": false
+  },
+  {
     "date": "2026-11-24",
     "time": "09:00 - 11:30",
     "title": {
@@ -105,6 +121,82 @@
     "place": "Krčma a hotel U Císařské cesty, Branišovice",
     "link": "https://www.pod-palavou.cz/klubova-setkani",
     "calendarLink": "https://www.google.com/calendar/render?action=TEMPLATE&text=Byznys+brunch+Pod+P%C3%A1lavou+%2319%3A+Kudy+vede+cesta+k+sebe-v%C4%9Bdom%C3%AD&dates=20261124T080000Z/20261124T100000Z&details=T%C3%A9ma%3A+Kudy+vede+cesta+k+sebe-v%C4%9Bdom%C3%AD.+V%C3%ADce+info%3A+https%3A%2F%2Fwww.pod-palavou.cz%2Fklubova-setkani&location=Kr%C4%8Dma+a+hotel+U+C%C3%ADsa%C5%99sk%C3%A9+cesty%2C+Brani%C5%A1ovice",
+    "isSoldOut": false
+  },
+  {
+    "date": "2026-11-04",
+    "time": "4.–5. 11. 2026",
+    "title": {
+      "cs": "Konference MAIDAY 2026: AI v praxi",
+      "en": "MAIDAY 2026 Conference: AI in Practice"
+    },
+    "place": "Mendelova univerzita v Brně, Zemědělská 1, Brno",
+    "link": "blog/2026/maiday-2026-ajtak-a-soudce/maiday-2026-ajtak-a-soudce",
+    "calendarLink": "",
+    "isSoldOut": false
+  },
+  {
+    "date": "2026-12-15",
+    "time": "09:00 - 12:00",
+    "title": {
+      "cs": "Networking Pod Pálavou #20",
+      "en": "Networking Pod Pálavou #20"
+    },
+    "theme": {
+      "cs": "Být připraven",
+      "en": "Be Prepared"
+    },
+    "place": "Krčma a hotel U Císařské cesty, Branišovice",
+    "link": "https://www.pod-palavou.cz/klubova-setkani",
+    "calendarLink": "https://www.google.com/calendar/render?action=TEMPLATE&text=Networking+Pod+P%C3%A1lavou+%2320%3A+B%C3%BDt+p%C5%99ipraven&dates=20261215T080000Z/20261215T110000Z&details=T%C3%A9ma%3A+B%C3%BDt+p%C5%99ipraven.+V%C3%ADce+info%3A+https%3A%2F%2Fwww.pod-palavou.cz%2Fklubova-setkani&location=Kr%C4%8Dma+a+hotel+U+C%C3%ADsa%C5%99sk%C3%A9+cesty%2C+Brani%C5%A1ovice",
+    "isSoldOut": false
+  },
+  {
+    "date": "2027-01-19",
+    "time": "09:00 - 12:00",
+    "title": {
+      "cs": "Networking Pod Pálavou #21",
+      "en": "Networking Pod Pálavou #21"
+    },
+    "theme": {
+      "cs": "2027 – co je nového v daních, účetnictví a práci s lidmi?",
+      "en": "2027 – What's New in Taxes, Accounting and Working with People?"
+    },
+    "place": "Krčma a hotel U Císařské cesty, Branišovice",
+    "link": "https://www.pod-palavou.cz/klubova-setkani",
+    "calendarLink": "https://www.google.com/calendar/render?action=TEMPLATE&text=Networking+Pod+P%C3%A1lavou+%2321%3A+2027+%E2%80%93+co+je+nov%C3%A9ho+v+dan%C3%ADch%2C+%C3%BA%C4%8Detnictv%C3%AD+a+pr%C3%A1ci+s+lidmi%3F&dates=20270119T080000Z/20270119T110000Z&details=T%C3%A9ma%3A+2027+%E2%80%93+co+je+nov%C3%A9ho+v+dan%C3%ADch%2C+%C3%BA%C4%8Detnictv%C3%AD+a+pr%C3%A1ci+s+lidmi%3F+V%C3%ADce+info%3A+https%3A%2F%2Fwww.pod-palavou.cz%2Fklubova-setkani&location=Kr%C4%8Dma+a+hotel+U+C%C3%ADsa%C5%99sk%C3%A9+cesty%2C+Brani%C5%A1ovice",
+    "isSoldOut": false
+  },
+  {
+    "date": "2027-02-16",
+    "time": "09:00 - 12:00",
+    "title": {
+      "cs": "Networking Pod Pálavou #22",
+      "en": "Networking Pod Pálavou #22"
+    },
+    "theme": {
+      "cs": "Co se nepovedlo a co jsme změnili",
+      "en": "What Went Wrong and What We Changed"
+    },
+    "place": "Krčma a hotel U Císařské cesty, Branišovice",
+    "link": "https://www.pod-palavou.cz/klubova-setkani",
+    "calendarLink": "https://www.google.com/calendar/render?action=TEMPLATE&text=Networking+Pod+P%C3%A1lavou+%2322%3A+Co+se+nepovedlo+a+co+jsme+zm%C4%9Bnili&dates=20270216T080000Z/20270216T110000Z&details=T%C3%A9ma%3A+Co+se+nepovedlo+a+co+jsme+zm%C4%9Bnili.+V%C3%ADce+info%3A+https%3A%2F%2Fwww.pod-palavou.cz%2Fklubova-setkani&location=Kr%C4%8Dma+a+hotel+U+C%C3%ADsa%C5%99sk%C3%A9+cesty%2C+Brani%C5%A1ovice",
+    "isSoldOut": false
+  },
+  {
+    "date": "2027-03-16",
+    "time": "09:00 - 12:00",
+    "title": {
+      "cs": "Networking Pod Pálavou #23",
+      "en": "Networking Pod Pálavou #23"
+    },
+    "theme": {
+      "cs": "AI ve firmě: co umí a co si ohlídat",
+      "en": "AI in Business: What It Can Do and What to Watch Out For"
+    },
+    "place": "Krčma a hotel U Císařské cesty, Branišovice",
+    "link": "https://www.pod-palavou.cz/klubova-setkani",
+    "calendarLink": "https://www.google.com/calendar/render?action=TEMPLATE&text=Networking+Pod+P%C3%A1lavou+%2323%3A+AI+ve+firm%C4%9B%3A+co+um%C3%AD+a+co+si+ohl%C3%ADdat&dates=20270316T080000Z/20270316T110000Z&details=T%C3%A9ma%3A+AI+ve+firm%C4%9B%3A+co+um%C3%AD+a+co+si+ohl%C3%ADdat.+V%C3%ADce+info%3A+https%3A%2F%2Fwww.pod-palavou.cz%2Fklubova-setkani&location=Kr%C4%8Dma+a+hotel+U+C%C3%ADsa%C5%99sk%C3%A9+cesty%2C+Brani%C5%A1ovice",
     "isSoldOut": false
   },
   {

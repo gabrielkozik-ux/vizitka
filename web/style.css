@@ -640,7 +640,7 @@ section {
     max-width: 1000px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--sp-24);
     text-align: center;
 }
@@ -1353,6 +1353,10 @@ section {
         grid-template-columns: 1fr;
     }
 
+    .trust-bar-inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
     .trust-item .trust-number {
         font-size: 2em;
     }
@@ -1379,6 +1383,29 @@ section {
     max-width: 800px;
     margin: 0 auto;
     font-size: 1.1em;
+}
+
+.about-container p + p {
+    margin-top: var(--sp-16);
+}
+
+/* Spolupracujici kancelar (logo pod textem O mne) */
+.about-partner {
+    margin-top: var(--sp-32);
+}
+
+.about-container .about-partner-label {
+    font-size: 0.8em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: var(--sp-12);
+}
+
+.about-partner img {
+    width: 240px;
+    max-width: 70%;
+    height: auto;
 }
 
 /* --- 9.7 Foto pas z akci --- */

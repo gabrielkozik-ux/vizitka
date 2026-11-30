@@ -13,7 +13,8 @@ BASE = "https://www.gabrielkozik.cz/"
 HLAVICKA = """# Mgr. Gabriel Kožík – advokát pro novou dobu s AI
 
 > Samostatný advokát (ČAK, ev. č. 19320) se sídlem v Brně, působící v Brně
-> a na Tišnovsku. Pomáhá majitelům malých a středních firem s obchodním
+> a na Tišnovsku, ve spolupráci s Advokátní kanceláří Petráš Rezek
+> (https://www.petrasrezek.cz/). Pomáhá majitelům malých a středních firem s obchodním
 > a korporátním právem, ochranou dat (GDPR), AI compliance (AI Act)
 > a bezpečným zaváděním AI do firem, včetně školení na míru pro firemní týmy.
 

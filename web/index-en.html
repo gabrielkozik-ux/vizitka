@@ -38,8 +38,10 @@
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/lora-latin-600-normal.woff2" crossorigin>
     <link rel="stylesheet" href="/assets/fonts/fonts.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="preload" as="image" href="assets/images/hero-pod-palavou-900.webp" media="(max-width: 768px)" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/images/hero-pod-palavou.webp" media="(min-width: 769px)" fetchpriority="high">
+    <!-- HERO-PRELOAD:START (generuje nastroje/generuj-hero.py) -->
+    <link rel="preload" as="image" href="assets/images/hero-204-900.webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/hero-204.webp" media="(min-width: 769px)" fetchpriority="high">
+    <!-- HERO-PRELOAD:END -->
 
 </head>
 
@@ -86,6 +88,9 @@
                 <a href="tel:+420720265713" class="cta-button cta-button--ghost-on-dark">Call Me</a>
             </div>
         </div>
+        <!-- HERO-KREDIT:START (generuje nastroje/generuj-hero.py) -->
+        <p class="hero-credit">Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></p>
+        <!-- HERO-KREDIT:END -->
     </header>
 
     <div class="trust-bar">
@@ -308,31 +313,61 @@
             <div class="container">
                 <h2 class="section-title reveal">From Talks and Events</h2>
                 <p class="section-subtitle">Training and networking aren't marketing phrases — this is what they look like in practice.</p>
-                <div class="photostrip-grid">
-                    <figure class="reveal">
-                        <img src="assets/images/brand/akce-tyden-inovaci.webp" width="800" height="500" alt="AI Act in Practice talk at Innovation Week" loading="lazy">
-                        <figcaption>Innovation Week — AI Act in Practice</figcaption>
-                    </figure>
-                    <figure class="reveal reveal-delay-1">
-                        <img src="assets/images/brand/akce-cstech-summit.webp" width="800" height="500" alt="Talk at CS-Tech Summit" loading="lazy">
-                        <figcaption>CS-Tech Summit — AI and Law</figcaption>
-                    </figure>
-                    <figure class="reveal reveal-delay-2">
-                        <img src="assets/images/brand/akce-pod-palavou.webp" width="800" height="500" alt="Pod Pálavou networking" loading="lazy">
-                        <figcaption>Pod Pálavou Networking</figcaption>
-                    </figure>
-                    <figure class="reveal">
-                        <img src="assets/images/brand/akce-bforb-tisnov.webp" width="800" height="500" alt="Presentation at Business for Breakfast Tišnov" loading="lazy">
-                        <figcaption>Business for Breakfast Tišnov</figcaption>
-                    </figure>
-                    <figure class="reveal reveal-delay-1">
-                        <img src="assets/images/brand/akce-gemini-beseda.webp" width="800" height="500" alt="Talk with students of SŠ Gemini high school about the legal profession" loading="lazy">
-                        <figcaption>Talk with SŠ Gemini Students</figcaption>
-                    </figure>
-                    <figure class="reveal reveal-delay-2">
-                        <img src="assets/images/brand/akce-podnikavci-kurim.webp" width="800" height="500" alt="Entrepreneurs' Club Kuřim" loading="lazy">
-                        <figcaption>Entrepreneurs' Club Kuřim</figcaption>
-                    </figure>
+                <div class="photostrip">
+                    <div class="photostrip-track" tabindex="0" role="region" aria-label="Event photos – scroll sideways">
+                        <figure>
+                            <img src="assets/images/akce/pod-palavou-08.webp" width="800" height="500" alt="Gabriel Kožík moderating Networking Pod Pálavou" loading="lazy">
+                            <figcaption>Networking Pod Pálavou #08 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/bforb-2026-11.webp" width="800" height="500" alt="Gabriel Kožík speaking at BforB Na Svratce" loading="lazy">
+                            <figcaption>BforB Na Svratce, November 2026 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/pod-palavou-09.webp" width="800" height="500" alt="Gabriel Kožík presenting at Networking Pod Pálavou" loading="lazy">
+                            <figcaption>Networking Pod Pálavou #09 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/bforb-2026-07.webp" width="800" height="500" alt="Gabriel Kožík presenting at BforB Na Svratce" loading="lazy">
+                            <figcaption>BforB Na Svratce, July 2026 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/pod-palavou-17.webp" width="800" height="500" alt="Gabriel Kožík taking notes at Byznys brunch Pod Pálavou" loading="lazy">
+                            <figcaption>Byznys brunch Pod Pálavou #17 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/bforb-2026-04.webp" width="800" height="500" alt="Gabriel Kožík addressing BforB Na Svratce members" loading="lazy">
+                            <figcaption>BforB Na Svratce, April 2026 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/bforb-2026-06.webp" width="800" height="500" alt="Informal networking at BforB Na Svratce" loading="lazy">
+                            <figcaption>BforB Na Svratce, June 2026 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/akce/bforb-2026-10.webp" width="800" height="500" alt="Gabriel Kožík leading a BforB Na Svratce meeting" loading="lazy">
+                            <figcaption>BforB Na Svratce, October 2026 · Photo: <a href="https://www.jirka-urban.cz/" target="_blank" rel="noopener noreferrer">Jirka Urban</a></figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/brand/akce-tyden-inovaci.webp" width="800" height="500" alt="AI Act in Practice talk at Innovation Week" loading="lazy">
+                            <figcaption>Innovation Week — AI Act in Practice</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/brand/akce-cstech-summit.webp" width="800" height="500" alt="Talk at CS-Tech Summit" loading="lazy">
+                            <figcaption>CS-Tech Summit — AI and Law</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/brand/akce-gemini-beseda.webp" width="800" height="500" alt="Talk with Gemini High School students about the legal profession" loading="lazy">
+                            <figcaption>Talk with Gemini High School students</figcaption>
+                        </figure>
+                        <figure>
+                            <img src="assets/images/brand/akce-podnikavci-kurim.webp" width="800" height="500" alt="Entrepreneurs Club Kuřim" loading="lazy">
+                            <figcaption>Entrepreneurs Club Kuřim</figcaption>
+                        </figure>
+                    </div>
+                    <div class="photostrip-nav" hidden>
+                        <button type="button" class="photostrip-btn" data-dir="-1" aria-label="Previous photos">&#8592;</button>
+                        <button type="button" class="photostrip-btn" data-dir="1" aria-label="Next photos">&#8594;</button>
+                    </div>
                 </div>
             </div>
         </section>

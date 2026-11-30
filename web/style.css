@@ -501,14 +501,11 @@ section {
       Scrim je proto silnejsi a stiny jsou zbytecne. */
 
 .hero {
-    background-image: linear-gradient(95deg,
-            rgba(8, 26, 46, 0.95) 0%,
-            rgba(8, 26, 46, 0.78) 42%,
-            rgba(8, 26, 46, 0.32) 100%),
-        url('assets/images/hero-pod-palavou.webp');
+    /* background-image a background-position jsou v bloku HERO-FOTKA nize */
+    background-color: var(--surface-deep);
     background-size: cover;
-    background-position: 70% 42%;
     background-repeat: no-repeat;
+    position: relative;
     color: var(--surface);
     min-height: min(88vh, 840px);
     display: flex;
@@ -519,15 +516,45 @@ section {
     text-align: left;
 }
 
-/* Na mobilu staci mensi varianta fotky (preload v <head> pouziva stejny breakpoint). */
+/* Fotka v hero se stridá podle rocniho obdobi: blok nize prepisuje
+   nastroje/generuj-hero.py podle nastroje/hero-rotace.json (rucne neupravovat).
+   Na mobilu se pouziva mensi varianta (preload v <head> ma stejny breakpoint). */
+/* HERO-FOTKA:START */
+.hero {
+    background-image: linear-gradient(95deg,
+            rgba(8, 26, 46, 0.95) 0%,
+            rgba(8, 26, 46, 0.78) 42%,
+            rgba(8, 26, 46, 0.32) 100%),
+        url('assets/images/hero-204.webp');
+    background-position: 70% 20%;
+}
+
 @media (max-width: 768px) {
     .hero {
         background-image: linear-gradient(95deg,
                 rgba(8, 26, 46, 0.95) 0%,
                 rgba(8, 26, 46, 0.78) 42%,
                 rgba(8, 26, 46, 0.32) 100%),
-            url('assets/images/hero-pod-palavou-900.webp');
+            url('assets/images/hero-204-900.webp');
+        background-position: 85% 20%;
     }
+}
+/* HERO-FOTKA:END */
+
+/* Uvedeni autora fotky v rohu hero */
+.hero .hero-credit {
+    position: absolute;
+    right: var(--sp-16);
+    bottom: var(--sp-12);
+    max-width: none;
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.hero .hero-credit a {
+    color: inherit;
 }
 
 .hero .container {
@@ -1408,19 +1435,39 @@ section {
     height: auto;
 }
 
-/* --- 9.7 Foto pas z akci --- */
+/* --- 9.7 Foto pas z akci ---
+   Posuvny pas bez JavaScriptu (scroll-snap): na mobilu prstem, na desktopu
+   trackpadem nebo sipkami (sipky zapina main.js, bez JS zustanou skryte).
+   Zadne automaticke prepinani (WCAG 2.2.2). */
 
-.photostrip-grid {
+.photostrip {
+    position: relative;
+}
+
+.photostrip-track {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 2 * var(--sp-20)) / 3);
     gap: var(--sp-20);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    padding-bottom: var(--sp-12);
+    scrollbar-width: thin;
 }
 
-.photostrip-grid figure {
+.photostrip-track:focus-visible {
+    outline: 2px solid var(--bronze-200);
+    outline-offset: 4px;
+}
+
+.photostrip-track figure {
     margin: 0;
+    scroll-snap-align: start;
 }
 
-.photostrip-grid img {
+.photostrip-track img {
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
@@ -1430,17 +1477,60 @@ section {
     box-shadow: var(--sh-1);
 }
 
-.photostrip-grid figcaption {
+.photostrip-track figcaption {
     font-size: 0.82em;
     color: var(--ink-muted);
     margin-top: var(--sp-8);
     text-align: center;
 }
 
+.photostrip-track figcaption a {
+    color: inherit;
+}
+
+.photostrip-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--sp-12);
+    margin-top: var(--sp-16);
+}
+
+.photostrip-nav[hidden] {
+    display: none;
+}
+
+.photostrip-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--ink-muted);
+    background: var(--surface);
+    color: var(--navy-800);
+    font-size: 1.2em;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.photostrip-btn:hover,
+.photostrip-btn:focus-visible {
+    border-color: var(--navy-800);
+}
+
+.photostrip-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
 @media (max-width: 768px) {
-    .photostrip-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .photostrip-track {
+        grid-auto-columns: 82%;
         gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photostrip-track {
+        scroll-behavior: auto;
     }
 }
 

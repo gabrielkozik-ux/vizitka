@@ -128,4 +128,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         counters.forEach(el => cio.observe(el));
     }
+
+    /* --- 5. Sipky u posuvneho pasu fotek z akci ------------------------ */
+    document.querySelectorAll('.photostrip').forEach(strip => {
+        const track = strip.querySelector('.photostrip-track');
+        const nav = strip.querySelector('.photostrip-nav');
+        if (!track || !nav) return;
+        const buttons = nav.querySelectorAll('.photostrip-btn');
+        const update = () => {
+            const max = track.scrollWidth - track.clientWidth - 2;
+            buttons[0].disabled = track.scrollLeft <= 2;
+            buttons[1].disabled = track.scrollLeft >= max;
+        };
+        buttons.forEach(btn => btn.addEventListener('click', () => {
+            track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.9 });
+        }));
+        track.addEventListener('scroll', update, { passive: true });
+        nav.hidden = false;
+        update();
+    });
 });

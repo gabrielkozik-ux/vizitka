@@ -37,6 +37,16 @@ Pravidlo: **na web patří jen to, co leží ve `web/`.** Pracovní a zdrojové 
 
 Novou akci přidej do `web/assets/data/events.json` a spusť `python nastroje/aktualizuj-web.py`. JavaScript na webu akce sám rozdělí na budoucí a proběhlé podle dnešního data; statický výpis v HTML (pro vyhledávače a prohlížeče bez JS) se aktualizuje jen spuštěním skriptu.
 
+## Úvodní fotka (sezónní střídání)
+
+Fotka v úvodní sekci homepage se střídá podle ročního období: zima (XII–II), jaro (III–V), léto (VI–VIII), podzim (IX–XI). Které fotka patří ke kterému období, je v `nastroje/hero-rotace.json` (u každé i výřez a autor). Fotku přepne `python nastroje/aktualizuj-web.py` (skript `generuj-hero.py`), takže se změní až při nejbližší aktualizaci webu v novém období. Ručně ji lze přepnout na konkrétní den: `python nastroje/generuj-hero.py 2027-03-01`.
+
+Novou fotku do střídání přidáš takto: WebP verze 1920 px (desktop) a 900 px (mobil, na výšku) ulož do `web/assets/images/` jako `hero-NAZEV.webp` a `hero-NAZEV-900.webp`, doplň ji do `fotky` v JSON a přiřaď k období. U fotek s autorem vyplň `autor` a `autor_url`, web ho pak uvede v rohu fotky.
+
+## Fotky z akcí (posuvný pás na homepage)
+
+Fotky jsou ve `web/assets/images/akce/` (800 × 500 px, WebP). Přidání nebo výměna = nový `<figure>` v sekci `#z-akci` v `index.html` i `index-en.html`. U fotek Jirky Urbana vždy nech v popisku „Foto: Jirka Urban“ s odkazem.
+
 ## Fotky
 
 Originály dávej do `_privatni/fotky-original/` (mimo git). Do webu patří jen zmenšené webové verze (WebP/JPG) ve `web/assets/images/`.

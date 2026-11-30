@@ -1,0 +1,47 @@
+{
+  "_popis": "Sezonni stridani uvodni fotky na homepage. Ktera fotka plati pro ktere obdobi: 'sezony'. Zima = prosinec az unor, jaro = brezen az kveten, leto = cerven az srpen, podzim = zari az listopad. Novou fotku pridas tak, ze jeji WebP verze (desktop 1920 px, mobil 900 px) das do web/assets/images/, doplnis ji do 'fotky' a priradis k obdobi. Pak spust python nastroje/aktualizuj-web.py.",
+  "sezony": {
+    "zima": "204",
+    "jaro": "160",
+    "leto": "203",
+    "podzim": "pod-palavou"
+  },
+  "fotky": {
+    "204": {
+      "desktop": "hero-204.webp",
+      "mobil": "hero-204-900.webp",
+      "pozice": "70% 20%",
+      "pozice_mobil": "85% 20%",
+      "autor": "Jirka Urban",
+      "autor_url": "https://www.jirka-urban.cz/",
+      "zdroj": "_privatni/foto - doplneni 30.11.2026/Pod Pálavou/261020/20261020-09-05-31-020.jpg"
+    },
+    "160": {
+      "desktop": "hero-160.webp",
+      "mobil": "hero-160-900.webp",
+      "pozice": "70% 15%",
+      "pozice_mobil": "80% 15%",
+      "autor": "Jirka Urban",
+      "autor_url": "https://www.jirka-urban.cz/",
+      "zdroj": "_privatni/foto - doplneni 30.11.2026/Pod Pálavou/260609/20260609-08-26-40-038.jpg"
+    },
+    "203": {
+      "desktop": "hero-203.webp",
+      "mobil": "hero-203-900.webp",
+      "pozice": "70% 25%",
+      "pozice_mobil": "80% 25%",
+      "autor": "Jirka Urban",
+      "autor_url": "https://www.jirka-urban.cz/",
+      "zdroj": "_privatni/foto - doplneni 30.11.2026/Pod Pálavou/261020/20261020-09-05-01-019.jpg"
+    },
+    "pod-palavou": {
+      "desktop": "hero-pod-palavou.webp",
+      "mobil": "hero-pod-palavou-900.webp",
+      "pozice": "70% 42%",
+      "pozice_mobil": "70% 42%",
+      "autor": "",
+      "autor_url": "",
+      "zdroj": "puvodni uvodni fotka webu"
+    }
+  }
+}

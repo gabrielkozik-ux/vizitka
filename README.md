@@ -1,6 +1,6 @@
 # gabrielkozik.cz – zdrojové soubory webu
 
-Osobní web Mgr. Gabriela Kožíka. Ručně psané statické HTML, bez buildu a frameworku. Hostuje Cloudflare Pages z větve `main`.
+Osobní web Mgr. Gabriela Kožíka. Ručně psané statické HTML bez frameworku. Společné menu a patičku a generované výpisy doplňuje při každém nasazení skript `nastroje/aktualizuj-web.py`. Hostuje Cloudflare Pages z větve `main`.
 
 ## Mapa repa
 
@@ -9,8 +9,8 @@ Osobní web Mgr. Gabriela Kožíka. Ručně psané statické HTML, bez buildu a 
 | `web/` | **Celý web.** Vše, co je tady, je veřejně na www.gabrielkozik.cz. | ✅ ano |
 | `web/blog/RRRR/slug/` | Článek (`slug.html` + `slug-en.html`) a jeho obrázky | ✅ |
 | `web/assets/` | Fonty, obrázky, JS a data (`articles.json`, `events.json`). Styly jsou ve `web/style.css`. | ✅ |
-| `nastroje/` | Pomocné skripty: `aktualizuj-web.py` (spouští `generuj-llms-txt.py` a `generuj-vypisy.py`) | ❌ |
-| `sablony/` | Šablona nového článku | ❌ |
+| `nastroje/` | Pomocné skripty: `aktualizuj-web.py` (spouští `generuj-spolecne.py`, `generuj-llms-txt.py`, `generuj-vypisy.py` a `generuj-hero.py`) | ❌ |
+| `sablony/` | Šablona nového článku; ve `sablony/spolecne/` **jediný zdroj menu a patičky** pro celý web (viz README tamtéž) | ❌ |
 | `zdroje/` | Zdroje, ze kterých se něco vyrábí: SVG grafiky, texty, skript kontaktního formuláře (Google Apps Script), archiv nepoužitých originálů obrázků | ❌ |
 | `_privatni/` | Jen na disku, **mimo git**: originály fotek, audit webu (`AUDIT.md`), `CHANGELOG-optimalizace.md`, pravidla pro AI asistenta (`Claude.md.txt`), screenshoty, pracovní verze | ❌ |
 
@@ -18,9 +18,16 @@ Pravidlo: **na web patří jen to, co leží ve `web/`.** Pracovní a zdrojové 
 
 ## Nastavení Cloudflare Pages
 
-- Build command: *(prázdné)*
+- **Build command: `python3 nastroje/aktualizuj-web.py`** (dosadí menu a patičku, přegeneruje výpisy, `llms.txt` a sezónní fotku)
 - **Build output directory: `web`**
+- Root directory: *(prázdné)*
 - Produkční větev: `main`
+
+Když skript skončí chybou (např. stránka bez značek `<!-- MENU:START -->` / `<!-- PATICKA:START -->`), Cloudflare nic nenasadí a na webu zůstane poslední funkční verze. Chybu uvidíš v detailu nasazení.
+
+## Menu a patička
+
+Jsou na jednom místě ve `sablony/spolecne/` (CZ i EN). Změníš soubor tam, commit + push a Cloudflare je dosadí do všech stránek. V jednotlivých stránkách obsah mezi značkami `MENU:START/END` a `PATICKA:START/END` **neupravuj**, skript ho přepíše.
 
 ## Jak přidat článek
 
@@ -28,18 +35,18 @@ Pravidlo: **na web patří jen to, co leží ve `web/`.** Pracovní a zdrojové 
 2. Obrázky článku dej do stejné složky (`header.jpg` = úvodní obrázek). Zdrojové soubory grafik (SVG apod.) patří do `zdroje/grafiky/slug/`, ne k článku.
 3. Přidej záznam do `web/assets/data/articles.json` (výpis blogu se generuje z něj).
 4. Přidej obě URL do `web/sitemap.xml`.
-5. Spusť z kořene repa `python nastroje/aktualizuj-web.py`. Přegeneruje `web/llms.txt` a statický výpis článků na `/blog` (a akcí na homepage). Bez toho se nový článek bez JavaScriptu na `/blog` neukáže.
+5. Nic nespouštěj – menu, patičku, výpis na `/blog` a `llms.txt` doplní Cloudflare při nasazení. (Chceš-li výsledek vidět lokálně předem: `python nastroje/aktualizuj-web.py` z kořene repa.)
 6. Commit + push v GitHub Desktop → Cloudflare web nasadí do pár minut.
 
 **Aktualizace článku:** při věcné změně obsahu přepiš v JSON-LD článku `dateModified` na datum úpravy (`datePublished` nech).
 
 ## Akce na homepage
 
-Novou akci přidej do `web/assets/data/events.json` a spusť `python nastroje/aktualizuj-web.py`. JavaScript na webu akce sám rozdělí na budoucí a proběhlé podle dnešního data; statický výpis v HTML (pro vyhledávače a prohlížeče bez JS) se aktualizuje jen spuštěním skriptu.
+Novou akci přidej do `web/assets/data/events.json`, commit + push. JavaScript na webu akce sám rozdělí na budoucí a proběhlé podle dnešního data; statický výpis v HTML (pro vyhledávače a prohlížeče bez JS) přegeneruje Cloudflare při nasazení.
 
 ## Úvodní fotka (sezónní střídání)
 
-Fotka v úvodní sekci homepage se střídá podle ročního období: zima (XII–II), jaro (III–V), léto (VI–VIII), podzim (IX–XI). Které fotka patří ke kterému období, je v `nastroje/hero-rotace.json` (u každé i výřez a autor). Fotku přepne `python nastroje/aktualizuj-web.py` (skript `generuj-hero.py`), takže se změní až při nejbližší aktualizaci webu v novém období. Ručně ji lze přepnout na konkrétní den: `python nastroje/generuj-hero.py 2027-03-01`.
+Fotka v úvodní sekci homepage se střídá podle ročního období: zima (XII–II), jaro (III–V), léto (VI–VIII), podzim (IX–XI). Které fotka patří ke kterému období, je v `nastroje/hero-rotace.json` (u každé i výřez a autor). Fotku přepne skript `generuj-hero.py` při nasazení, takže se změní při prvním nasazení v novém období (stačí jakýkoli push, případně „Retry deployment“ v Cloudflare). Ručně ji lze přepnout na konkrétní den: `python nastroje/generuj-hero.py 2027-03-01`.
 
 Novou fotku do střídání přidáš takto: WebP verze 1920 px (desktop) a 900 px (mobil, na výšku) ulož do `web/assets/images/` jako `hero-NAZEV.webp` a `hero-NAZEV-900.webp`, doplň ji do `fotky` v JSON a přiřaď k období. U fotek s autorem vyplň `autor` a `autor_url`, web ho pak uvede v rohu fotky.
 

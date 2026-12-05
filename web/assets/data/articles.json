@@ -1,5 +1,22 @@
 [
     {
+        "id": "advokat-a-umela-inteligence",
+        "date": "2026-12-05",
+        "category": "expert",
+        "image": "blog/2026/advokat-a-umela-inteligence/header.jpg",
+        "image_en": "blog/2026/advokat-a-umela-inteligence/header-en.jpg",
+        "cs": {
+            "title": "Advokát a umělá inteligence: jak z toho udělat výhodu pro obě strany",
+            "excerpt": "„Mým právním zástupcem je zatím ChatGPT.“ Kde AI v advokacii pomáhá, kde škodí a jak ji nastavit, aby fungovala pro advokáta i klienta. Stanovisko ČAK, AI Act a čtyři situace z praxe.",
+            "link": "blog/2026/advokat-a-umela-inteligence/advokat-a-umela-inteligence"
+        },
+        "en": {
+            "title": "Lawyers and Artificial Intelligence: How to Make It Work for Both Sides",
+            "excerpt": "“For now, ChatGPT is my lawyer.” Where AI helps in legal practice, where it does harm and how to set it up so it works for both lawyer and client. Czech Bar opinion, AI Act and four real cases.",
+            "link": "blog/2026/advokat-a-umela-inteligence/advokat-a-umela-inteligence-en"
+        }
+    },
+    {
         "id": "elektronicky-podpis",
         "date": "2026-11-07",
         "category": "expert",

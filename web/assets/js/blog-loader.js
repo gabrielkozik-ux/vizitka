@@ -14,20 +14,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     let isFirstLoad = true; // Declared at the top to avoid TDZ ReferenceError when displayPage runs
 
     // --- Pamet stavu filtru a stranky (URL + sessionStorage) ---
-    // Stav se propisuje do URL (?filtr=...&strana=...), takze funguje tlacitko
-    // Zpet v prohlizeci i sdileni odkazu. Pri prichodu ze clanku pres staticky
-    // odkaz "Zpet na prehled" se stav obnovi ze sessionStorage.
+    // Stav se propisuje do URL (?filtr=...&strana=...). Kazde prepnuti stranky
+    // nebo filtru uzivatelem vytvori novy zaznam v historii (pushState), takze
+    // tlacitko Zpet / Backspace vraci postupne na predchozi strany blogu.
+    // Pri prichodu ze clanku pres staticky odkaz "Zpet na prehled" se stav
+    // obnovi ze sessionStorage.
     const STATE_KEY = 'blogListState';
 
-    function saveState() {
+    function buildUrl(filter, page) {
+        const params = new URLSearchParams();
+        if (filter !== 'all') params.set('filtr', filter);
+        if (page > 1) params.set('strana', page);
+        const query = params.toString();
+        return window.location.pathname + (query ? '?' + query : '');
+    }
+
+    // historyMode: 'push' = novy zaznam (klik uzivatele),
+    //              'replace' = prepsat aktualni (prvni nacteni),
+    //              'none' = URL nemenit (navrat tlacitkem Zpet)
+    function saveState(historyMode) {
         try {
             sessionStorage.setItem(STATE_KEY, JSON.stringify({ filter: currentFilter, page: currentPage }));
         } catch (e) { /* soukromy rezim apod. */ }
-        const params = new URLSearchParams();
-        if (currentFilter !== 'all') params.set('filtr', currentFilter);
-        if (currentPage > 1) params.set('strana', currentPage);
-        const query = params.toString();
-        history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
+        if (historyMode === 'none') return;
+        const url = buildUrl(currentFilter, currentPage);
+        const state = { blog: true, filter: currentFilter, page: currentPage };
+        const currentUrl = window.location.pathname + window.location.search;
+        if (historyMode === 'push' && url !== currentUrl) {
+            history.pushState(state, '', url);
+        } else {
+            history.replaceState(state, '', url);
+        }
     }
 
     function getInitialState() {
@@ -86,8 +103,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const totalPages = Math.max(1, Math.ceil(currentFilteredArticles.length / articlesPerPage));
         const startPage = Math.min(Math.max(1, initial.page), totalPages);
 
-        // Initial render (do not scroll)
-        displayPage(startPage, currentFilteredArticles, false);
+        // Initial render (do not scroll, prepsat aktualni zaznam historie)
+        displayPage(startPage, currentFilteredArticles, false, 'replace');
 
     } catch (error) {
         console.error('Error loading articles:', error);
@@ -103,11 +120,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         btn.addEventListener('click', () => {
             applyFilter(btn.getAttribute('data-filter'));
             // Do not scroll when switching filters as requested by user
-            displayPage(1, currentFilteredArticles, false);
+            displayPage(1, currentFilteredArticles, false, 'push');
         });
     });
 
-    function displayPage(page, articles, shouldScroll = false) {
+    // Tlacitko Zpet / Vpred v prohlizeci -> vykreslit stav z URL
+    window.addEventListener('popstate', () => {
+        if (!allArticles.length) return;
+        const params = new URLSearchParams(window.location.search);
+        applyFilter(params.get('filtr') || 'all');
+        const totalPages = Math.max(1, Math.ceil(currentFilteredArticles.length / articlesPerPage));
+        const page = Math.min(Math.max(1, parseInt(params.get('strana'), 10) || 1), totalPages);
+        displayPage(page, currentFilteredArticles, false, 'none');
+        articlesContainer.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+
+    function displayPage(page, articles, shouldScroll = false, historyMode = 'push') {
         currentPage = page;
         const start = (page - 1) * articlesPerPage;
         const end = start + articlesPerPage;
@@ -115,7 +143,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         renderArticles(paginatedArticles);
         renderPagination(articles.length, page);
-        saveState();
+        saveState(historyMode);
 
         // Scroll to top of articles only if explicitly requested (e.g., pagination clicks)
         if (!isFirstLoad && shouldScroll) {
@@ -165,6 +193,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    // Ctrl/Cmd/Shift/prostredni tlacitko -> nechat prohlizec otevrit odkaz v nove zalozce
+    const isModifiedClick = e => e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1;
+
     function renderPagination(totalItems, page) {
         if (!paginationContainer) return;
         paginationContainer.innerHTML = '';
@@ -179,10 +210,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Prev Button
         const prevButton = document.createElement('a');
-        prevButton.href = '#';
+        prevButton.href = page > 1 ? buildUrl(currentFilter, page - 1) : '#';
         prevButton.innerHTML = t.prev;
         if (page === 1) prevButton.classList.add('disabled');
         prevButton.addEventListener('click', (e) => {
+            if (isModifiedClick(e) && page > 1) return;
             e.preventDefault();
             if (page > 1) displayPage(page - 1, currentFilteredArticles, true);
         });
@@ -191,11 +223,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Page Numbers
         for (let i = 1; i <= totalPages; i++) {
             const pageButton = document.createElement('a');
-            pageButton.href = '#';
+            pageButton.href = buildUrl(currentFilter, i);
             pageButton.innerText = i;
-            if (i === page) pageButton.classList.add('active');
+            if (i === page) {
+                pageButton.classList.add('active');
+                pageButton.setAttribute('aria-current', 'page');
+            }
             pageButton.addEventListener('click', (e) => {
+                if (isModifiedClick(e)) return;
                 e.preventDefault();
+                if (i === page) return;
                 displayPage(i, currentFilteredArticles, true);
             });
             paginationContainer.appendChild(pageButton);
@@ -203,10 +240,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // Next Button
         const nextButton = document.createElement('a');
-        nextButton.href = '#';
+        nextButton.href = page < totalPages ? buildUrl(currentFilter, page + 1) : '#';
         nextButton.innerHTML = t.next;
         if (page === totalPages) nextButton.classList.add('disabled');
         nextButton.addEventListener('click', (e) => {
+            if (isModifiedClick(e) && page < totalPages) return;
             e.preventDefault();
             if (page < totalPages) displayPage(page + 1, currentFilteredArticles, true);
         });

@@ -1,5 +1,22 @@
 [
     {
+        "id": "penize-od-investora",
+        "date": "2026-12-08",
+        "category": "expert",
+        "image": "blog/2026/penize-od-investora/header.jpg",
+        "image_en": "blog/2026/penize-od-investora/header-en.jpg",
+        "cs": {
+            "title": "Peníze od investora: proč nerozhoduje nadpis smlouvy a na co si dát pozor",
+            "excerpt": "Známý chce do firmy vložit dva miliony. Úvěr, podíl v s.r.o., tichá společnost, nebo konvertibilka? Příklady s čísly, rizika pro obě strany, kdy se ozve ČNB a manuál zdarma ke stažení.",
+            "link": "blog/2026/penize-od-investora/penize-od-investora"
+        },
+        "en": {
+            "title": "Money from an Investor: Why the Contract’s Title Doesn’t Decide and What to Watch Out For",
+            "excerpt": "Someone you know wants to put two million crowns into your company. Loan, equity stake, silent partnership or convertible loan? Worked examples, risks for both sides and when Czech regulation applies.",
+            "link": "blog/2026/penize-od-investora/penize-od-investora-en"
+        }
+    },
+    {
         "id": "advokat-a-umela-inteligence",
         "date": "2026-12-05",
         "category": "expert",

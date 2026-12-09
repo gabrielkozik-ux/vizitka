@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Peníze od investora – manuál pro podnikatele | Mgr. Gabriel Kožík</title>
+<style>
+@page { size: A4; margin: 20mm 18mm 20mm 18mm; }
+@page :first { margin: 0; }
+:root { --navy:#081a2e; --navy2:#0f2742; --gold:#b8873b; --gold-l:#e3c98a; --ink:#1d2733; --muted:#5b6878; --line:#d9dee5; --tint:#f6f3ec; }
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; font-size: 10pt; line-height: 1.5; color: var(--ink); margin: 0; }
+h1,h2,h3 { font-family: Lora, serif; color: var(--navy); }
+h2 { font-size: 17pt; margin: 0 0 8pt; padding-top: 2pt; border-top: 2px solid var(--gold); padding-top: 10pt; }
+h3 { font-size: 12pt; margin: 14pt 0 4pt; }
+p { margin: 0 0 7pt; }
+ul { margin: 0 0 8pt; padding-left: 14pt; }
+li { margin-bottom: 3pt; }
+.small { font-size: 8.5pt; color: var(--muted); }
+.cover { height: 297mm; width: 210mm; background: var(--navy); color: #dbe3ee; padding: 34mm 22mm 20mm; position: relative; page-break-after: always; }
+.cover .k { font-weight: 700; font-size: 10pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 14mm; }
+.cover h1 { color: #fff; font-size: 40pt; line-height: 1.1; margin: 0 0 9mm; }
+.cover .s { font-size: 14pt; color: #aab8c9; line-height: 1.45; max-width: 140mm; }
+.cover .line { width: 22mm; height: 3px; background: var(--gold); margin: 12mm 0; }
+.cover .list { font-size: 11pt; color: #dbe3ee; line-height: 1.9; }
+.cover .list span { color: var(--gold-l); font-weight: 700; margin-right: 6pt; }
+.cover .foot { position: absolute; left: 22mm; right: 22mm; bottom: 20mm; font-size: 9.5pt; color: #aab8c9; line-height: 1.6; }
+.cover .foot b { color: #fff; }
+.section { margin-top: 18pt; }
+.box { background: var(--tint); border-left: 4px solid var(--gold); padding: 9pt 12pt; margin: 10pt 0; border-radius: 3px; }
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+.box-t { font-weight: 700; font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4pt; }
+.warn { border-left-color: #a2462e; background: #f9efec; }
+table { width: 100%; border-collapse: collapse; font-size: 8.4pt; margin: 6pt 0 10pt; }
+tr { break-inside: avoid; }
+h2, h3 { break-after: avoid; }
+.keep { break-inside: avoid; }
+.box { break-inside: avoid; }
+.grid { break-inside: avoid; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 5pt 6pt; font-weight: 600; }
+td { padding: 5pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #fafbfc; }
+td:first-child { font-weight: 600; color: var(--navy); }
+.law { break-after: avoid; font-size: 8.8pt; color: var(--muted); margin: -2pt 0 8pt; }
+.law b { color: var(--ink); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 14pt; margin: 4pt 0 6pt; }
+.grid h4 { font-size: 8.5pt; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin: 6pt 0 2pt; }
+.grid ul { margin-bottom: 2pt; }
+.model { page-break-inside: auto; margin-bottom: 14pt; }
+.model h3 { font-size: 14pt; margin-top: 4pt; }
+.num { display: inline-block; width: 18pt; height: 18pt; border-radius: 50%; background: var(--gold); color: #fff; font-family: Inter; font-size: 9.5pt; font-weight: 700; text-align: center; line-height: 18pt; margin-right: 6pt; vertical-align: 2pt; }
+.check li { list-style: none; position: relative; padding-left: 4pt; }
+.check li::before { content: ""; position: absolute; left: -13pt; top: 3pt; width: 8pt; height: 8pt; border: 1.5px solid var(--gold); border-radius: 2px; }
+.steps { counter-reset: s; padding-left: 0; }
+.steps li { list-style: none; counter-increment: s; padding-left: 22pt; position: relative; margin-bottom: 5pt; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 15pt; height: 15pt; border-radius: 50%; background: var(--navy); color: #fff; font-size: 8pt; font-weight: 700; text-align: center; line-height: 15pt; }
+.sources li { font-size: 8.8pt; }
+.end { margin-top: 16pt; padding: 12pt 14pt; background: var(--navy); color: #dbe3ee; border-radius: 4px; }
+.end b { color: #fff; }
+.end a { color: var(--gold-l); text-decoration: none; }
+a { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- TITULNÍ STRANA -->
+<div class="cover">
+  <div class="k">Manuál pro podnikatele a investory</div>
+  <h1>Peníze<br>od investora</h1>
+  <div class="s">Devět způsobů, jak financovat firmu nebo projekt podle českého práva. Co znamenají pro firmu, co pro investora a kde se nejčastěji chybuje.</div>
+  <div class="line"></div>
+  <div class="list">
+    <div><span>01</span>Jak se rychle zorientovat</div>
+    <div><span>02</span>Devět konstrukcí financování</div>
+    <div><span>03</span>Regulace: kdy se zajímá ČNB</div>
+    <div><span>04</span>Daně a kontrolní seznam před podpisem</div>
+    <div><span>05</span>Zdroje</div>
+  </div>
+  <div class="foot"><b>Mgr. Gabriel Kožík</b>, advokát (ev. č. ČAK 19320)<br>gabrielkozik.cz · info@gabrielkozik.cz · +420 720 265 713<br><br>Stav k prosinci 2026. Obecný informativní přehled, nenahrazuje posouzení konkrétní situace.</div>
+</div>
+
+<!-- 01 ORIENTACE -->
+<div>
+<h2>01 Jak se rychle zorientovat</h2>
+<p>Volba konstrukce nezávisí na tom, jak se smlouva jmenuje. Rozhoduje, co si strany skutečně dohodnou a jak to bude fungovat. Stejný ekonomický záměr může mít podle obsahu úplně jiné právní, daňové i regulatorní důsledky. Proto je dobré postupovat v tomto pořadí:</p>
+<ol class="steps">
+  <li><b>Co chcete vy a co investor?</b> Vrácení peněz s výnosem, nebo podíl ve firmě? Vliv na řízení, nebo jen informace? Ochota nést ztrátu? Jeden investor, nebo víc?</li>
+  <li><b>Jak to má fungovat ekonomicky?</b> Odkud se bude platit výnos, co se stane ve slabém roce, kdy a jak investor odejde.</li>
+  <li><b>Teprve potom smlouvy a nabídka.</b> Dokumentace má popsat to, na čem jste se dohodli, ne naopak.</li>
+</ol>
+
+<h3>Devět konstrukcí v přehledu</h3>
+<p>Nejde o žebříček od nejlepší po nejhorší. Vhodnost záleží na fázi projektu, potřebě kapitálu, cash flow, ochotě investora nést riziko a na tom, komu je nabídka určena.</p>
+<table>
+<tr><th style="width:17%">Konstrukce</th><th style="width:16%">Investor je</th><th style="width:19%">Výnos</th><th style="width:18%">Hlavní riziko investora</th><th style="width:14%">Vliv na řízení</th><th>Typicky se hodí</th></tr>
+<tr><td>Úvěr / zápůjčka</td><td>věřitel</td><td>úrok a vrácení jistiny</td><td>prodlení a insolvence dlužníka</td><td>žádný, jen podle smlouvy</td><td>předvídatelné cash flow, jasný splátkový kalendář</td></tr>
+<tr><td>Kapitálový vstup do s.r.o.</td><td>společník</td><td>podíl na zisku, růst hodnoty, exit</td><td>hodnota podílu může klesnout až na nulu</td><td>podle podílu a dohody společníků</td><td>dlouhodobý růst, aktivní investor</td></tr>
+<tr><td>Tichá společnost</td><td>tichý společník</td><td>podíl na zisku (i ztrátě)</td><td>netransparentní vykazování zisku, ztráta vkladu</td><td>nepřímý, kontrolní práva ze smlouvy</td><td>jeden nebo pár investorů bez vstupu do firmy</td></tr>
+<tr><td>Konvertibilní zápůjčka</td><td>věřitel, později společník</td><td>úrok a/nebo budoucí podíl</td><td>konverze nenastane, kreditní riziko</td><td>do konverze žádný</td><td>rané fáze, nejisté ocenění</td></tr>
+<tr><td>Participační smlouva</td><td>smluvní strana</td><td>podíl na tržbách, zisku nebo jiném ukazateli</td><td>definice a ověřitelnost výnosu</td><td>obvykle žádný</td><td>projekt s měřitelným výnosem</td></tr>
+<tr><td>Joint venture</td><td>partner, společník</td><td>podíl na výsledku projektu</td><td>projektové i partnerské riziko</td><td>významný</td><td>společný projekt, sdílené know-how</td></tr>
+<tr><td>Dluhopisy</td><td>majitel dluhopisu</td><td>kupón</td><td>kreditní riziko emitenta, likvidita</td><td>zpravidla žádný</td><td>standardizované dluhové financování většího projektu</td></tr>
+<tr><td>Crowdfunding</td><td>investor podle modelu platformy</td><td>úrok, podíl nebo jiný výnos</td><td>projekt i platforma</td><td>omezený</td><td>širší okruh investorů přes licencovanou platformu</td></tr>
+<tr><td>Fond / regulovaná struktura</td><td>investor do fondu</td><td>výnos z portfolia</td><td>investiční, tržní a manažerské riziko</td><td>nepřímý</td><td>opakované získávání peněz od více investorů</td></tr>
+</table>
+
+<div class="box">
+<div class="box-t">Rychlé rozhodovací schéma</div>
+<ul>
+<li>Investor chce <b>pevný výnos a peníze zpět</b> → úvěr, případně dluhopisy.</li>
+<li>Investor chce <b>podíl a hlas</b> → kapitálový vstup, joint venture.</li>
+<li>Investor chce <b>podíl na výsledku bez vstupu do firmy</b> → tichá společnost, participační smlouva.</li>
+<li><b>Hodnotu firmy</b> zatím nikdo neumí určit → konvertibilní zápůjčka.</li>
+<li><b>Více investorů nebo veřejná nabídka</b> → nejdřív prověřit regulaci (kapitola 03).</li>
+</ul>
+</div>
+</div>
+
+<!-- 02 KONSTRUKCE -->
+<div class="section">
+<h2>02 Devět konstrukcí financování</h2>
+<p class="small">U každé konstrukce: právní základ, princip, pohled firmy a investora a body, které smlouva musí vyřešit.</p>
+
+<div class="model">
+<h3><span class="num">1</span>Úvěr, případně zápůjčka</h3>
+<p class="law"><b>Právní základ:</b> úvěr § 2395–2400, zápůjčka § 2390–2394 zákona č. 89/2012 Sb., občanský zákoník (OZ).</p>
+<p>Investor poskytne peníze a firma je vrátí v dohodnutých splátkách, obvykle s úrokem. U úvěru se věřitel zavazuje peníze poskytnout na požádání do sjednané částky, zápůjčka vzniká předáním peněz. Smlouva může obsahovat tranše, podmínky čerpání, finanční závazky dlužníka (kovenanty), reporting a zajištění.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Vlastnická struktura se nemění, investor nehlasuje.</li><li>Náklady jsou předem známé, úrok je zpravidla daňově uznatelný.</li><li><b>Riziko:</b> splácet se musí i ve slabém roce; porušení podmínek může vést k zesplatnění a realizaci zajištění.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Předem známý úrok a splatnost, možnost zajištění (zástava, ručení).</li><li><b>Riziko:</b> prodlení a insolvence dlužníka; zajištění nemusí pokrýt celou pohledávku. Vysoký úrok obvykle znamená vyšší riziko, ne jistotu.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Smlouva by měla řešit</div>účel a čerpání, úrok, splatnost a předčasné splacení, úroky z prodlení, zesplatnění, zajištění a jeho pořadí, informační povinnosti, zákaz dalšího zadlužení nebo nakládání s klíčovým majetkem.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">2</span>Kapitálový vstup do s.r.o.</h3>
+<p class="law"><b>Právní základ:</b> zákon č. 90/2012 Sb., o obchodních korporacích (ZOK) – zejména vklad a zákaz vracení vkladu (§ 15–16), podíl na zisku (§ 34–35, § 161), test insolvence při výplatě (§ 40), druhy podílů (§ 135), převod podílu (§ 207 an.), zvýšení základního kapitálu (§ 216 an.).</p>
+<p>Investor se stane společníkem: buď převezme vkladovou povinnost při zvýšení základního kapitálu (obvykle s vkladovým ážiem), nebo koupí část podílu od stávajícího společníka. Výnos tvoří podíl na zisku, růst hodnoty podílu a případný prodej. Rozhodující jsou společenská smlouva a dohoda společníků. Zvýšení základního kapitálu vyžaduje rozhodnutí valné hromady ve formě notářského zápisu, převod podílu smlouvu s úředně ověřenými podpisy.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Vlastní kapitál bez pevných splátek; investor může přinést know-how a kontakty.</li><li><b>Riziko:</b> ředění zakladatelů, investor hlasuje a zůstává společníkem natrvalo. Když se daří, je to nejdražší peníz.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Podíl na růstu hodnoty a vliv na rozhodování.</li><li><b>Riziko:</b> stojí za věřiteli, podíl může ztratit hodnotu; o výplatě zisku rozhoduje valná hromada; nízká likvidita a riziko ředění v dalších kolech.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Smlouva by měla řešit</div>ocenění a výši podílu, druhy podílů, vyhrazená rozhodnutí, patovou situaci, předkupní práva, právo a povinnost připojit se k prodeji (tag-along, drag-along), zákaz konkurence, duševní vlastnictví, informační práva, exit. Pravidla, která mají vázat i budoucí společníky a dědice (přechod podílu, cena při odkupu), patří do společenské smlouvy, ne jen do dohody společníků.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">3</span>Tichá společnost</h3>
+<p class="law"><b>Právní základ:</b> § 2747–2755 OZ; stanovisko ČNB RS2024-12.</p>
+<p>Tichý společník poskytne podnikateli vklad a podílí se na výsledcích jeho podnikání, tedy na zisku i na ztrátě. Společníkem firmy se nestane a navenek nevystupuje. Po skončení tiché společnosti se mu vrací vklad upravený o jeho podíl na zisku či ztrátě.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Kapitál bez změny vlastnické struktury a bez hlasu investora.</li><li>Platí se podle výsledku, ne pevný úrok.</li><li><b>Riziko:</b> povinnost transparentně vykazovat výsledek a strpět kontrolu; spory o výpočet zisku; vklad je nutné na konci vrátit.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Podíl na zisku bez vstupu do firmy, ochranu lze nastavit smlouvou.</li><li><b>Riziko:</b> jedna z nejrizikovějších variant. Nemá pevnou pohledávku ani hlas. Zisk lze snížit odměnami, transakcemi se spřízněnými osobami nebo přesunem zakázek; vklad se snižuje o ztráty; na konci nemusí být peníze a nárok zpravidla není zajištěn.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Smlouva by měla řešit</div>přesnou definici zisku a ztráty (co se smí odečíst), účetní pravidla, pravidla pro obchody se spřízněnými osobami a zákaz obcházení, reporting a prověrku účetnictví, lhůtu pro výplatu podílu, dobu trvání a vypořádání, zajištění vrácení vkladu, právo předčasného ukončení.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">4</span>Konvertibilní zápůjčka a jiné hybridní financování</h3>
+<p class="law"><b>Právní základ:</b> není samostatný smluvní typ; kombinuje úvěr nebo zápůjčku (OZ) s budoucím kapitálovým vstupem (ZOK, zejména zvýšení základního kapitálu § 216 an.).</p>
+<p>Investor nejdřív půjčí. Při předem určené události (další kolo financování, milník, splatnost) se pohledávka změní na podíl. Obvykle se sjednává sleva oproti ceně nového investora a strop ocenění. Konverze se typicky provádí zvýšením základního kapitálu se započtením pohledávky investora, k čemuž je potřeba rozhodnutí valné hromady. Samotný název „konvertibilní“ žádný podíl nevytvoří.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Ocenění se odkládá na později, financování je rychlé.</li><li><b>Riziko:</b> spor o cenu a okamžik konverze; nesoulad se společenskou smlouvou; pokud konverze nenastane, zůstává dluh.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Do konverze postavení věřitele, poté podíl za zvýhodněnou cenu.</li><li><b>Riziko:</b> konverze nemusí nastat; společnost nemusí mít z čeho splatit; nejasný výpočet podílu.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Smlouva by měla řešit</div>spouštěče konverze, vzorec ceny, slevu a strop, nakládání s úroky, co se stane při prodeji firmy nebo při splatnosti bez kola financování, předem dané souhlasy společníků s konverzí.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">5</span>Participační (výnosová) smlouva</h3>
+<p class="law"><b>Právní základ:</b> nepojmenovaná smlouva podle § 1746 odst. 2 OZ; stanovisko ČNB RS2024-03.</p>
+<p>Investor získá smluvní účast na výnosu: procento z tržeb, zisku, marže, licenčních příjmů nebo z prodeje projektu. Podíl ve firmě nezíská. Vše stojí na přesné definici výnosu a na tom, zda ho investor dokáže ověřit.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Splácení se přizpůsobí výkonu projektu, vlastnictví se nemění.</li><li><b>Riziko:</b> procento z tržeb zatěžuje i při nízké marži; náročný reporting; podle obsahu může jít o regulovanou činnost.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Výnos přímo navázaný na konkrétní produkt, projekt nebo území.</li><li><b>Riziko:</b> žádný hlas ani podíl; výnos lze ovlivnit cenami a přesunem nákladů.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Smlouva by měla řešit</div>definici výnosového ukazatele a odpočitatelných nákladů, účetní období, audit a právo kontroly, vazbu na DPH a daně, zákaz obcházení, předčasné ukončení a vypořádání.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">6</span>Joint venture a projektová společnost</h3>
+<p class="law"><b>Právní základ:</b> ZOK (založení společnosti, společenská smlouva), dohoda společníků a navazující smlouvy.</p>
+<p>Dva nebo více partnerů spojí peníze, know-how, tým, licence nebo distribuci do společného projektu, obvykle v nové s.r.o. Projektová společnost umožní oddělit majetek, rizika a cash flow projektu od mateřských firem, oddělení ale není absolutní (ručení, financování, skutečné fungování).</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Sdílené financování, rizika i kompetence.</li><li><b>Riziko:</b> rozdílné cíle partnerů, pat v rozhodování, spory o další financování a duševní vlastnictví.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Aktivní vliv a přímý podíl na hodnotě projektu.</li><li><b>Riziko:</b> projektové i partnerské riziko; bez pravidel pro odchod lze peníze obtížně získat zpět.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Smlouva by měla řešit</div>role a příspěvky, rozpočet, vyhrazená rozhodnutí, jmenování orgánů, patovou situaci, převody a odchod, financování ztrát, duševní vlastnictví, zákaz konkurence, mlčenlivost.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">7</span>Dluhopisy</h3>
+<p class="law"><b>Právní základ:</b> zákon č. 190/2004 Sb., o dluhopisech; při nabízení zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu (ZPKT), a nařízení (EU) 2017/1129 o prospektu.</p>
+<p>Emitent vydá dluhopisy, které představují právo na splacení jistiny a výnos (kupón). Emisní podmínky standardizují práva všech investorů. Rozsah povinností (prospekt, informační dokumenty, distribuce) závisí na objemu emise, okruhu investorů a způsobu nabídky.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Dluhové financování od více investorů bez vstupu do vlastnictví.</li><li><b>Riziko:</b> pevná povinnost splácet; náklady na dokumentaci, administraci a případně prospekt.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Předem známý kupón a splatnost.</li><li><b>Riziko:</b> dluhopis není automaticky bezpečný; kreditní riziko emitenta, slabé zajištění, chybějící sekundární trh.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Na co si dát pozor</div>emisní podmínky (účel, splatnost, předčasné splacení, zajištění, pořadí, závazky emitenta, agent pro zajištění nebo společný zástupce), a před nabídkou širšímu okruhu osob režim veřejné nabídky a prospektu. Nabízení dluhopisů přes online platformu propojené osoby může být službou skupinového financování (stanovisko ČNB RS2024-47).</div>
+</div>
+
+<div class="model">
+<h3><span class="num">8</span>Crowdfunding</h3>
+<p class="law"><b>Právní základ:</b> nařízení (EU) 2020/1503 o evropských poskytovatelích služeb skupinového financování pro podniky; dále ZPKT, AML a ochrana spotřebitele podle modelu.</p>
+<p>Firma získává peníze od většího počtu investorů přes platformu s povolením. Může jít o úvěrový model nebo o model založený na investičních nástrojích (podíly, dluhopisy). Regulovaný crowdfunding podle nařízení má limit 5 milionů eur na jednoho vlastníka projektu za 12 měsíců.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Přístup k širokému okruhu investorů, marketingový efekt, standardizovaný proces.</li><li><b>Riziko:</b> veřejná prezentace a průběžné informování, poplatky platformy, reputační riziko neúspěšné kampaně.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Přístup k projektům, možnost rozložit menší částky.</li><li><b>Riziko:</b> neúspěch projektu, nízká likvidita, riziko platformy; informace platformy nenahrazují vlastní prověrku.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Na co si dát pozor</div>zda má platforma povolení (registr ČNB, ESMA), klíčový informační list, poplatky, střety zájmů, nakládání s penězi. Ne každá internetová kampaň je crowdfunding podle nařízení – a ne každá je mimo regulaci.</div>
+</div>
+
+<div class="model">
+<h3><span class="num">9</span>Fond nebo jiná regulovaná investiční struktura</h3>
+<p class="law"><b>Právní základ:</b> zákon č. 240/2013 Sb., o investičních společnostech a investičních fondech (ZISIF), zejména § 2, § 15 a § 98; stanoviska ČNB RS2026-02 a RS2022-06.</p>
+<p>Více investorů svěřuje peníze struktuře, která je podle předem dané strategie investuje do jednoho nebo více projektů. Může jít o investiční fond s povolením ČNB, nebo o zjednodušený režim správce podle § 15 ZISIF (tzv. podlimitní správce). Samotné označení „fond“ o režimu nic neříká; správce podle § 15 ho naopak ve svém názvu používat nesmí.</p>
+<div class="grid">
+<div><h4>Pro firmu</h4><ul><li>Opakované získávání kapitálu od více investorů, profesionální správa.</li><li><b>Riziko:</b> vysoké regulatorní, organizační a administrativní nároky; při chybné kvalifikaci sankce.</li></ul></div>
+<div><h4>Pro investora</h4><ul><li>Diverzifikace, pravidla pro oceňování a informování.</li><li><b>Riziko:</b> výnos není garantován; poplatky; správce podle § 15 ZISIF nepodléhá dohledu ČNB.</li></ul></div>
+</div>
+<div class="box"><div class="box-t">Režim § 15 ZISIF v kostce (RS2026-02)</div>správce nesmí oslovovat veřejnost; nabídku smí učinit nejvýše 20 osobám bez ohledu na kvalifikaci a neomezenému počtu kvalifikovaných investorů, kteří u něj skutečně investují (splatí) alespoň 125 000 EUR; limit spravovaného majetku 100 mil. EUR (500 mil. EUR bez páky a s pětiletou výplatní lhůtou); registrace u ČNB a roční výkazy.</div>
+</div>
+</div>
+
+<!-- 03 REGULACE -->
+<div class="section">
+<h2>03 Regulace: kdy se zajímá ČNB</h2>
+<p>Většina malých firem, které financují vlastní podnikání od jednoho nebo pár známých investorů, se do regulovaného režimu nedostane. Je ale dobré vědět, kde hranice vede. Doporučený postup má dva kroky.</p>
+
+<h3>Krok 1: Použije se ZISIF vůbec?</h3>
+<p>ZISIF zakazuje bez povolení shromažďovat peníze od veřejnosti za účelem jejich společného investování (§ 98, tzv. pokoutné fondy). Zákon se ale <b>nevztahuje</b> na shromažďování peněz, jehož hlavním účelem je financování vlastní výroby, obchodu, výzkumu nebo poskytování vlastních služeb jiných než finančních [§ 2 písm. a) bod 1 ZISIF]. ČNB posuzuje dvě věci: (a) obsah a povahu podnikání toho, kdo peníze získává, a (b) zda je financování tohoto podnikání hlavním účelem. Za vlastní činnost se považuje i podnikání osob ve stejné skupině.</p>
+<div class="box">
+<div class="box-t">Co z toho plyne</div>
+<ul>
+<li>Na <b>formě</b>, kterou peníze získáte, nezáleží. ČNB výslovně potvrdila, že výjimka platí i pro vklady tichých společníků, a za jejích podmínek může být přípustná i veřejná nabídka tiché společnosti (RS2024-12).</li>
+<li>Výjimka <b>neplatí</b>, pokud podnikání samo spočívá ve finančních službách, a to ani tehdy, když mají peníze jít na podpůrné činnosti jako vývoj IT nebo propagace.</li>
+<li>Pozornost vyžadují i struktury, jejichž ekonomickou podstatou je společné investování do majetku (typicky některé nemovitostní projekty), kde vlastní nefinanční činnost je jen formální.</li>
+</ul>
+</div>
+
+<h3>Krok 2: Kdo a jak je oslovován?</h3>
+<p>Pokud se výjimka neuplatní, rozhoduje okruh investorů a způsob nabídky. Shromažďování od veřejnosti bez povolení je zakázáno, s výjimkou shromažďování výlučně od kvalifikovaných investorů (§ 98 odst. 2 ZISIF). Pro režim § 15 ZISIF platí limity uvedené u konstrukce 9. Jeden předem známý investor riziko výrazně snižuje, sám o sobě ale není automatickou výjimkou: pluralita investorů je dána i tehdy, když je nabídka otevřená dalším, nebo když jediný investor sám vybral peníze od více osob (RS2026-02).</p>
+
+<h3>Další předpisy, na které nezapomenout</h3>
+<ul>
+<li><b>Investiční nástroje a prospekt.</b> Smlouva o tiché společnosti není investičním nástrojem podle § 3 odst. 1 ZPKT (RS2024-12). Dluhopisy a podíly v a.s. ano; u veřejné nabídky je třeba posoudit povinnost prospektu a jeho výjimky (RS2024-46).</li>
+<li><b>Crowdfunding.</b> Vklady tichých společníků nenaplňují definici služby skupinového financování podle nařízení 2020/1503 (RS2024-12). U participačních smluv záleží na konkrétních podmínkách a skutečném fungování modelu (RS2024-03).</li>
+<li><b>Bankovní licence.</b> Soustavné přijímání peněz od veřejnosti s předem daným výnosem nezávislým na výsledku může být činností vyžadující bankovní licenci podle zákona č. 21/1992 Sb., o bankách.</li>
+<li><b>Propagace.</b> I mimo finanční regulaci platí zákaz klamavé reklamy (§ 2977 OZ), zákon o ochraně spotřebitele a zákon o regulaci reklamy. Slova „výnos“ nebo „zhodnocení“ použít lze, nesmějí ale klamat.</li>
+<li><b>Zahraniční investor.</b> Při investici do citlivých odvětví nebo při získání vlivu může dopadat zákon č. 34/2021 Sb., o prověřování zahraničních investic.</li>
+<li><b>AML.</b> Identifikace investora, původ peněz a sankční seznamy, zejména u vyšších částek a investorů ze zahraničí.</li>
+</ul>
+</div>
+
+<!-- 04 DANĚ A CHECKLIST -->
+<div class="section">
+<h2>04 Daně a kontrolní seznam před podpisem</h2>
+<h3>Daně rozhodují častěji, než se čeká</h3>
+<p>Úrok z úvěru, podíl tichého společníka, výnos z participační smlouvy i podíl na zisku společníka se zdaňují odlišně. Liší se i to, co si firma může uplatnit jako náklad: úrok je zpravidla daňově uznatelný, podíl na zisku společníka se vyplácí ze zdaněného zisku. Po zdanění proto může stejná ekonomická dohoda vyjít úplně jinak. Konstrukci vždy volte společně s daňovým poradcem, zvlášť u zahraničních investorů (srážková daň, smlouvy o zamezení dvojího zdanění) a u spřízněných osob (převodní ceny, nízká kapitalizace).</p>
+
+<h3>Kontrolní seznam: projděte před podpisem</h3>
+<ul class="check">
+<li>Je jasné, co chce každá strana a jak bude investor odcházet?</li>
+<li>Účel použití peněz, rozpočet a zákaz použití jinak.</li>
+<li>Tranše, podmínky čerpání a co se stane při nesplnění milníku.</li>
+<li>Výpočet výnosu: definice zisku či tržeb, odpočitatelné náklady, účetní pravidla.</li>
+<li>Reporting, informační práva, prověrka účetnictví.</li>
+<li>Obchody se spřízněnými osobami a zákaz obcházení.</li>
+<li>Zajištění, ručení, pořadí pohledávek, případné podřízení.</li>
+<li>Předčasné ukončení, zesplatnění, nápravná lhůta, insolvence.</li>
+<li>Exit a likvidita: odkup, prodej, cena, vypořádání.</li>
+<li>Převoditelnost účasti nebo pohledávky, předkupní práva, souhlasy.</li>
+<li>Rozhodování, vyhrazená rozhodnutí, patová situace, připojení k prodeji.</li>
+<li>Úmrtí, rozvod nebo nemoc strany: přechod podílu či pohledávky, cena při odkupu.</li>
+<li>Ředění a další kola financování, změna kontroly.</li>
+<li>Zákaz konkurence, mlčenlivost, duševní vlastnictví.</li>
+<li>Rozhodné právo, řešení sporů, místní příslušnost.</li>
+<li>Daňové a účetní posouzení.</li>
+<li>Regulace: výjimka podle § 2 ZISIF, okruh investorů, způsob nabídky, propagace.</li>
+<li>AML: identifikace investora a původ peněz.</li>
+<li>Důkazy: písemná smlouva a převod přes účet s jasným popisem platby.</li>
+</ul>
+
+<div class="keep"><h3>Situace a první volba</h3>
+<table>
+<tr><th style="width:40%">Situace</th><th style="width:28%">První okruh možností</th><th>Kontrolní otázka</th></tr>
+<tr><td>Zakladatel chce udržet kontrolu, investor chce pevný výnos</td><td>úvěr, případně dluhopis</td><td>Má firma cash flow a zajištění na splátky i ve slabém roce?</td></tr>
+<tr><td>Investor chce dlouhodobý růst a hlas</td><td>kapitálový vstup, joint venture</td><td>Jak je chráněna menšina a jak bude fungovat odchod?</td></tr>
+<tr><td>Nejisté ocenění v rané fázi</td><td>konvertibilní zápůjčka</td><td>Jsou přesně nastavené podmínky konverze a souhlasy společníků?</td></tr>
+<tr><td>Investor chce podíl na výsledku bez vstupu do firmy</td><td>tichá společnost, participační smlouva</td><td>Je výnos jednoznačně měřitelný a ověřitelný?</td></tr>
+<tr><td>Více partnerů a sdílené know-how</td><td>joint venture, projektová společnost</td><td>Jak se řeší pat, duševní vlastnictví a další financování?</td></tr>
+<tr><td>Financování od širokého okruhu osob</td><td>crowdfunding, dluhopisy, regulovaná struktura</td><td>Kdo je oprávněný poskytovatel a jaký režim nabídky platí?</td></tr>
+<tr><td>Opakované investování více osob do portfolia</td><td>fond nebo regulovaná struktura</td><td>Nenaplňuje model znaky kolektivního investování podle ZISIF?</td></tr>
+</table></div>
+</div>
+
+<!-- 05 ZDROJE -->
+<div style="margin-top:18pt">
+<h2>05 Zdroje</h2>
+<p>Předpisy a stanoviska čtěte v aktuálním znění a vždy ve vztahu ke konkrétní situaci.</p>
+<ol class="sources">
+<li>Zákon č. 89/2012 Sb., občanský zákoník – § 1746 odst. 2 (nepojmenované smlouvy), § 2390–2394 (zápůjčka), § 2395–2400 (úvěr), § 2747–2755 (tichá společnost), § 2977 (klamavá reklama).</li>
+<li>Zákon č. 90/2012 Sb., o obchodních korporacích – § 15–16, § 34–35, § 40, § 135, § 161, § 207 an., § 216 an.</li>
+<li>Zákon č. 190/2004 Sb., o dluhopisech.</li>
+<li>Zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu; nařízení (EU) 2017/1129 o prospektu.</li>
+<li>Nařízení (EU) 2020/1503 o evropských poskytovatelích služeb skupinového financování pro podniky.</li>
+<li>Zákon č. 240/2013 Sb., o investičních společnostech a investičních fondech – § 2, § 15, § 98.</li>
+<li>Zákon č. 21/1992 Sb., o bankách.</li>
+<li>Zákon č. 34/2021 Sb., o prověřování zahraničních investic.</li>
+<li>ČNB, stanovisko RS2024-12 „K vybraným aspektům uzavírání smlouvy o tiché společnosti z pohledu regulace finančního trhu“ (12. 4. 2024).</li>
+<li>ČNB, stanovisko RS2024-03 „Povaha participačních smluv z hlediska regulace finančního trhu“.</li>
+<li>ČNB, stanovisko RS2026-02 „Správa majetku srovnatelná s obhospodařováním (§ 15 ZISIF)“, aktualizace k 24. 2. 2026.</li>
+<li>ČNB, stanovisko RS2022-06 „Pokoutné fondy kolektivního investování (§ 98 ZISIF)“.</li>
+<li>ČNB, stanovisko RS2024-46 „K výjimce de minimis z povinnosti uveřejnit prospekt“; RS2024-47 (umisťování dluhopisů přes online platformu).</li>
+</ol>
+<p class="small">Stanoviska ČNB jsou dostupná na cnb.cz v sekci Stanoviska k regulaci finančního trhu.</p>
+
+<div class="box">
+<div class="box-t">Praktické pravidlo</div>
+Nejdřív popište skutečný ekonomický model, potom zvolte smluvní a korporátní dokumentaci a teprve nakonec připravte nabídku investorům. Název produktu ani smlouvy právní posouzení nenahradí.
+</div>
+
+<div class="end">
+<b>Řešíte financování právě teď?</b> Pošlete mi tři věty: kolik peněz, od koho a na co. Odpovím, kterým směrem bych se díval a jestli a jak vám můžu pomoct. Právní a daňovou stránku vyřešíme najednou.<br><br>
+<b>Mgr. Gabriel Kožík</b>, advokát · <a href="mailto:info@gabrielkozik.cz">info@gabrielkozik.cz</a> · +420 720 265 713 · <a href="https://www.gabrielkozik.cz">gabrielkozik.cz</a>
+</div>
+<p class="small" style="margin-top:10pt">Tento manuál je obecný informativní přehled podle českého práva ke stavu v prosinci 2026. Nenahrazuje individuální právní, daňové ani regulatorní posouzení. Před realizací je třeba prověřit konkrétní projekt, počet investorů, způsob nabídky, právní formu, sektor, zajištění a daňové dopady.</p>
+</div>
+
+</body>
+</html>

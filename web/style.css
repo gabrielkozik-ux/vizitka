@@ -2524,14 +2524,10 @@ section {
     object-fit: contain;
     background: var(--surface-tint);
     border-radius: var(--r-sm);
-    cursor: pointer;
-    transition: box-shadow var(--dur-2) var(--ease);
     box-shadow: var(--sh-1);
-}
-
-.gallery-grid img:hover {
-    box-shadow: var(--sh-3);
-    z-index: 1;
+    /* Ruší obecný okraj obrázků v článku (.article-content img) — v mřížce stačí gap */
+    margin: 0;
+    /* Bez zvětšení po kliknutí (lightbox zrušen 12/2026) */
 }
 
 .modal {

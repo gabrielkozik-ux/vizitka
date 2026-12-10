@@ -178,8 +178,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Image selection (support localized image if available)
             const imageSrc = (lang === 'en' && article.image_en) ? article.image_en : article.image;
 
+            // Fotky, ktere se nesmi orezat (Jirka Urban): "imageFit": "contain" v articles.json
+            const imageClass = article.imageFit === 'contain' ? 'article-image article-image--full' : 'article-image';
+
             card.innerHTML = `
-                <div class="article-image">
+                <div class="${imageClass}">
                     <img src="${esc(imageSrc)}" alt="${esc(data.title)}" loading="lazy">
                 </div>
                 <div class="article-content">

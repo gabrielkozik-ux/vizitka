@@ -52,7 +52,15 @@ Novou fotku do střídání přidáš takto: WebP verze 1920 px (desktop) a 900 
 
 ## Fotky z akcí (posuvný pás na homepage)
 
-Fotky jsou ve `web/assets/images/akce/` (800 × 500 px, WebP). Přidání nebo výměna = nový `<figure>` v sekci `#z-akci` v `index.html` i `index-en.html`. U fotek Jirky Urbana vždy nech v popisku „Foto: Jirka Urban“ s odkazem.
+Fotky jsou ve `web/assets/images/akce/` (šířka 800 px, WebP, **v původním poměru stran – neořezávat**; Jirka Urban si výslovně nepřeje ořezy svých fotek). Přidání nebo výměna = nový `<figure>` v sekci `#z-akci` v `index.html` i `index-en.html`. U fotek Jirky Urbana vždy nech v popisku „Foto: Jirka Urban“ s odkazem.
+
+## Fotky Jirky Urbana – neořezávat
+
+Jirka Urban si nepřeje, aby se jeho fotky ořezávaly (12/2026). Platí pro export i pro CSS:
+- exportuj v původním poměru stran (jen zmenšení),
+- v CSS nepoužívej u jeho fotek `object-fit: cover` ani pevnou výšku; galerie, pás z akcí i karty blogu mají `contain`,
+- karta na `/blog`: v `articles.json` u článku nastav `"imageFit": "contain"`,
+- obrázek pro sdílení (`og:image`) dělej jako `og.jpg` 1200 × 630 s celou fotkou a jednobarevnými pruhy (bez loga a textu).
 
 ## Fotky
 

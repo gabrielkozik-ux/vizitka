@@ -1470,8 +1470,11 @@ section {
 .photostrip-track img {
     width: 100%;
     height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    /* Fotky jsou exportovane v puvodnim pomeru 5:4 a nesmi se orezavat
+       (zadost autora, Jirka Urban, 12/2026) — proto contain, ne cover. */
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+    background: var(--surface-tint);
     border-radius: var(--r-sm);
     display: block;
     box-shadow: var(--sh-1);
@@ -1939,6 +1942,17 @@ section {
 
 .article-card:hover .article-image img {
     transform: scale(1.03);
+}
+
+/* Karty s fotkou, ktera se nesmi orezat (fotky Jirky Urbana): cela fotka
+   v boxu 16:9, po stranach podbarveni --surface-tint, bez zoomu pri hoveru.
+   Zapina se polozkou "imageFit": "contain" v articles.json. */
+.article-image--full img {
+    object-fit: contain;
+}
+
+.article-card:hover .article-image--full img {
+    transform: none;
 }
 
 @media (max-width: 768px) {
@@ -2503,10 +2517,12 @@ section {
 
 .gallery-grid img {
     width: 100%;
-    height: 220px;
-    /* Fixní výška pro sjednocení mřížky */
-    object-fit: cover;
-    /* Ořízne fotku, aby se nedeformovala */
+    height: auto;
+    /* Jednotna bunka 5:4 (pomer vetsiny fotek), fotka se v ni zobrazi CELA.
+       Fotky neorezavat — vyslovna zadost autora (Jirka Urban, 12/2026). */
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+    background: var(--surface-tint);
     border-radius: var(--r-sm);
     cursor: pointer;
     transition: box-shadow var(--dur-2) var(--ease);
@@ -2621,10 +2637,6 @@ section {
         gap: 10px;
     }
 
-    .gallery-grid img {
-        height: 150px;
-        /* Menší náhledy na mobilu */
-    }
 }
 
 /* ======================================================================

@@ -64,8 +64,10 @@ def karta_clanku(a, lang, poradi):
     d = a[lang]
     img = a.get("image_en") if lang == "en" and a.get("image_en") else a["image"]
     trida = "article-card" + (" article-card--dalsi" if poradi >= NA_STRANKU else "")
+    # Fotky, ktere se nesmi orezat (Jirka Urban): "imageFit": "contain" v articles.json
+    trida_obr = "article-image" + (" article-image--full" if a.get("imageFit") == "contain" else "")
     return (f'<article class="{trida}" data-category="{e(a["category"])}">\n'
-            f'    <div class="article-image">\n'
+            f'    <div class="{trida_obr}">\n'
             f'        <img src="{e(img)}" alt="{e(d["title"])}" loading="lazy">\n'
             f'    </div>\n'
             f'    <div class="article-content">\n'

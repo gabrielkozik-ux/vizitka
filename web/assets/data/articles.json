@@ -135,6 +135,7 @@
         "date": "2026-07-22",
         "category": "report",
         "image": "assets/images/blog/2026/networking-pod-palavou-15/1.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Networking Pod Pálavou #15: Když ESG potkává empatii",
             "excerpt": "Reportáž z 15. byznys setkání Pod Pálavou o zaměstnávání OZP, ESG odpovědnosti a práci s vysoce citlivými lidmi (HSP) v týmu. S fotografiemi od Jiřího Urbana.",
@@ -327,6 +328,7 @@
         "date": "2026-02-17",
         "category": "report",
         "image": "assets/images/blog/2026/networking-pod-palavou-4-rustove-mysleni/1.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Reportáž: Networking Pod Pálavou #4: Růstové myšlení",
             "excerpt": "Reportáž ze 4. networkingu Pod Pálavou o růstovém myšlení, o tom, proč je důvěra nejtvrdší měna v byznysu a proč se nebát transformace po vzoru Estonska. S fotografiemi od Jiřího Urbana.",
@@ -343,6 +345,7 @@
         "date": "2026-02-05",
         "category": "report",
         "image": "assets/images/blog/2026/bforb-setkani-v-tisnove/1.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Reportáž: BforB setkání v Tišnově",
             "excerpt": "Tvá nejdražší investice v podnikání nejsou programy ani marketing. Jsou to chyby, které jsi nemusel udělat. Reportáž a podnikatelské příběhy Petra Grünwalda a Stanislava Dejla.",
@@ -359,6 +362,7 @@
         "date": "2026-02-03",
         "category": "report",
         "image": "assets/images/blog/2026/networking-pod-palavou-3-podnikani-napric-generacemi/1.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Reportáž: Networking Pod Pálavou #3: Podnikání napříč generacemi",
             "excerpt": "Reportáž ze 3. networkingu Pod Pálavou o propojování světů Generace X a Z, islandském mindsetu „Þetta reddast“ a o tom, že networking je i pro poctivé řemeslo. S fotografiemi od Jiřího Urbana.",
@@ -439,6 +443,7 @@
         "date": "2025-11-07",
         "category": "report",
         "image": "assets/images/blog/2025/bforb-listopad-2025/3.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Káva, vize a skvělé jídlo: Reportáž z BforB setkání v Laskala Café Tišnov",
             "excerpt": "Ohlédnutí za listopadovou snídaní BforB Tišnov v nově otevřené kavárně Laskala. Skvělá atmosféra, 7 hostů a plány na propojení podnikatelů a města.",
@@ -503,6 +508,7 @@
         "date": "2025-10-08",
         "category": "report",
         "image": "assets/images/blog/2025/networking-palava-14/7.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Otestujte své smysly na maximum! Reportáž ze 14. setkání Klubu Pod Pálavou",
             "excerpt": "Ohlédnutí za 14. setkáním Klubu Pod Pálavou, kde jsme testovali naše smysly na maximum a zkoušeli si kooperativní židličkovanou.",
@@ -615,6 +621,7 @@
         "date": "2025-09-12",
         "category": "report",
         "image": "assets/images/blog/2025/firemni-kultura-alveno-reportaz/2.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Když se potkají výjimeční lidé: Reportáž z večera s Alvenem",
             "excerpt": "Ohlédnutí za naší první B2B akcí „Firemní kultura: Večer s Alvenem“, která propojila desítky inspirativních osobností a otevřela klíčová témata dnešní doby.",
@@ -631,6 +638,7 @@
         "date": "2025-09-03",
         "category": "report",
         "image": "assets/images/blog/2025/networking-palava-12/2.jpg",
+        "imageFit": "contain",
         "cs": {
             "title": "Ohlédnutí za 12. setkáním Klubu Pod Pálavou",
             "excerpt": "Reportáž z 12. networkingového setkání klubu Pod Pálavou. Skvělá atmosféra, inspirativní myšlenky a praktický workshop využití AI v byznysu. Podívejte se, jaké to bylo a kdy se můžete přidat příště.",

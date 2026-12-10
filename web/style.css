@@ -626,7 +626,7 @@ section {
    potreba zadne mobilni @media prepisy ani globalni h1 s !important. */
 
 .page-header {
-    background-image: linear-gradient(rgba(12, 35, 64, 0.8), rgba(12, 35, 64, 0.8)), url('assets/images/uvodni-obrazek.webp');
+    background-image: linear-gradient(rgba(12, 35, 64, 0.45), rgba(12, 35, 64, 0.45)), url('assets/images/uvodni-obrazek.webp');
     background-size: cover;
     background-position: center;
     padding: var(--sp-80) var(--sp-20);
@@ -636,7 +636,7 @@ section {
 
 @media (max-width: 768px) {
     .page-header {
-        background-image: linear-gradient(rgba(12, 35, 64, 0.8), rgba(12, 35, 64, 0.8)), url('assets/images/uvodni-obrazek-900.webp');
+        background-image: linear-gradient(rgba(12, 35, 64, 0.45), rgba(12, 35, 64, 0.45)), url('assets/images/uvodni-obrazek-900.webp');
     }
 }
 
@@ -1210,7 +1210,7 @@ section {
    Scrim je hlubsi, takze text-shadow neni potreba. */
 
 .parallax-separator {
-    background-image: linear-gradient(rgba(8, 26, 46, 0.82), rgba(8, 26, 46, 0.82)),
+    background-image: linear-gradient(rgba(8, 26, 46, 0.5), rgba(8, 26, 46, 0.5)),
         url('assets/images/uvodni-obrazek.webp');
     background-size: cover;
     background-position: center;
@@ -1225,7 +1225,7 @@ section {
 
 @media (max-width: 768px) {
     .parallax-separator {
-        background-image: linear-gradient(rgba(8, 26, 46, 0.82), rgba(8, 26, 46, 0.82)),
+        background-image: linear-gradient(rgba(8, 26, 46, 0.5), rgba(8, 26, 46, 0.5)),
             url('assets/images/uvodni-obrazek-900.webp');
     }
 }

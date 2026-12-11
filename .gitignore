@@ -14,6 +14,10 @@ AUDIT.md
 CHANGELOG-optimalizace.md
 Claude.md.txt
 
+# --- Vystupy od AI asistenta (nahledy, screenshoty, grafiky k postum) -----
+# Jen na disku, do verejneho repa nepatri.
+Claude outputs/
+
 # --- Lokalni nastroje ------------------------------------------------------
 .wrangler/
 __pycache__/
